@@ -1,0 +1,31 @@
+name: Build Windows Release
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore PulseDeck.sln
+
+      - name: Build and Publish single-file EXE
+        run: dotnet publish src/PulseDeck.App/PulseDeck.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o ./publish
+
+      - name: Upload PulseDeck EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PulseDeck-win-x64
+          path: ./publish/PulseDeck.App.exe

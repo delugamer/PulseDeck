@@ -1,0 +1,80 @@
+<Window x:Class="PulseDeck.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PulseDeck" Height="540" Width="760"
+        Background="#0F0F11" Foreground="#F4F4F5"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Segoe UI">
+
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="210"/>
+            <ColumnDefinition Width="16"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Panel izquierdo: Apps detectadas -->
+        <Border Grid.Column="0" Background="#18181B" BorderBrush="#27272A" BorderThickness="1" CornerRadius="10" Padding="14">
+            <StackPanel>
+                <TextBlock Text="PULSEDK" FontSize="11" FontWeight="SemiBold" Foreground="#A1A1AA" Margin="0,0,0,4"/>
+                <TextBlock Text="Detected Apps" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+                <ListBox x:Name="DetectedAppsList" Background="Transparent" BorderThickness="0" Foreground="#F4F4F5"
+                         SelectionChanged="DetectedAppsList_SelectionChanged" Height="340"/>
+
+                <Button Content="Refresh Scan" Click="RefreshScan_Click" Margin="0,12,0,0" Padding="8,6"
+                        Background="#27272A" Foreground="#F4F4F5" BorderThickness="0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Panel derecho: Modulo activo y telemetria -->
+        <Border Grid.Column="2" Background="#18181B" BorderBrush="#27272A" BorderThickness="1" CornerRadius="10" Padding="18">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,14">
+                    <TextBlock x:Name="ActiveModuleTitle" Text="[ROBLOX] Module" FontSize="18" FontWeight="SemiBold" DockPanel.Dock="Left"/>
+                    <TextBlock x:Name="ProcessStatusBadge" Text="Checking..." FontSize="12" Foreground="#A1A1AA"
+                               HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                </DockPanel>
+
+                <!-- Metricas: Ping & FPS Monitor -->
+                <UniformGrid Columns="2" Margin="0,0,0,14">
+                    <Border Background="#0F0F11" BorderBrush="#27272A" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,6,0">
+                        <StackPanel>
+                            <TextBlock Text="BETTER PING VISUALIZER" FontSize="10" Foreground="#A1A1AA"/>
+                            <TextBlock x:Name="PingValueText" Text="-- ms" FontSize="22" FontWeight="SemiBold" Margin="0,4,0,2"/>
+                            <TextBlock x:Name="PingHistoryText" Text="History: --" FontSize="11" Foreground="#71717A"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#0F0F11" BorderBrush="#27272A" BorderThickness="1" CornerRadius="8" Padding="12" Margin="6,0,0,0">
+                        <StackPanel>
+                            <TextBlock Text="FPS &amp; CAP STATUS" FontSize="10" Foreground="#A1A1AA"/>
+                            <TextBlock x:Name="FpsModeText" Text="Standard Cap" FontSize="20" FontWeight="SemiBold" Margin="0,4,0,2"/>
+                            <TextBlock x:Name="FpsDetailText" Text="Target: Default Client" FontSize="11" Foreground="#71717A"/>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <!-- Botones de acciones -->
+                <WrapPanel Margin="0,0,0,14">
+                    <Button Content="Salir (Close App)" Click="CloseRoblox_Click" Padding="12,8" Margin="0,0,8,8"
+                            Background="#27272A" Foreground="#F4F4F5" BorderThickness="0"/>
+                    <Button Content="ServerStatus" Click="ServerStatus_Click" Padding="12,8" Margin="0,0,8,8"
+                            Background="#27272A" Foreground="#F4F4F5" BorderThickness="0"/>
+                    <Button x:Name="ToggleFpsBtn" Content="Desbloquear FPS ilimitados" Click="ToggleUnlimitedFps_Click" Padding="12,8" Margin="0,0,8,8"
+                            Background="#27272A" Foreground="#F4F4F5" BorderThickness="0"/>
+                    <Button x:Name="ToggleRtxBtn" Content="RTX (Modo Realista)" Click="ToggleRtxMode_Click" Padding="12,8" Margin="0,0,8,8"
+                            Background="#27272A" Foreground="#F4F4F5" BorderThickness="0"/>
+                </WrapPanel>
+
+                <!-- Consola de salida -->
+                <TextBlock Text="Activity Log" FontSize="12" Foreground="#A1A1AA" Margin="0,0,0,6"/>
+                <Border Background="#0F0F11" BorderBrush="#27272A" BorderThickness="1" CornerRadius="8" Padding="10">
+                    <TextBox x:Name="LogOutputBox" Text="PulseDeck initialized." Height="120" IsReadOnly="True"
+                             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                             Background="Transparent" BorderThickness="0" Foreground="#D4D4D8" FontFamily="Consolas" FontSize="12"/>
+                </Border>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

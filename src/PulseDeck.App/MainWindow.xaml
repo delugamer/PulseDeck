@@ -13,10 +13,9 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Panel izquierdo: Apps detectadas -->
         <Border Grid.Column="0" Background="#18181B" BorderBrush="#27272A" BorderThickness="1" CornerRadius="10" Padding="14">
             <StackPanel>
-                <TextBlock Text="PULSEDK" FontSize="11" FontWeight="SemiBold" Foreground="#A1A1AA" Margin="0,0,0,4"/>
+                <TextBlock Text="PULSEDECK" FontSize="11" FontWeight="SemiBold" Foreground="#A1A1AA" Margin="0,0,0,4"/>
                 <TextBlock Text="Detected Apps" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,12"/>
 
                 <ListBox x:Name="DetectedAppsList" Background="Transparent" BorderThickness="0" Foreground="#F4F4F5"
@@ -27,7 +26,6 @@
             </StackPanel>
         </Border>
 
-        <!-- Panel derecho: Modulo activo y telemetria -->
         <Border Grid.Column="2" Background="#18181B" BorderBrush="#27272A" BorderThickness="1" CornerRadius="10" Padding="18">
             <StackPanel>
                 <DockPanel Margin="0,0,0,14">
@@ -36,7 +34,6 @@
                                HorizontalAlignment="Right" VerticalAlignment="Center"/>
                 </DockPanel>
 
-                <!-- Metricas: Ping & FPS Monitor -->
                 <UniformGrid Columns="2" Margin="0,0,0,14">
                     <Border Background="#0F0F11" BorderBrush="#27272A" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,6,0">
                         <StackPanel>
@@ -55,7 +52,6 @@
                     </Border>
                 </UniformGrid>
 
-                <!-- Botones de acciones -->
                 <WrapPanel Margin="0,0,0,14">
                     <Button Content="Salir (Close App)" Click="CloseRoblox_Click" Padding="12,8" Margin="0,0,8,8"
                             Background="#27272A" Foreground="#F4F4F5" BorderThickness="0"/>
@@ -67,7 +63,6 @@
                             Background="#27272A" Foreground="#F4F4F5" BorderThickness="0"/>
                 </WrapPanel>
 
-                <!-- Consola de salida -->
                 <TextBlock Text="Activity Log" FontSize="12" Foreground="#A1A1AA" Margin="0,0,0,6"/>
                 <Border Background="#0F0F11" BorderBrush="#27272A" BorderThickness="1" CornerRadius="8" Padding="10">
                     <TextBox x:Name="LogOutputBox" Text="PulseDeck initialized." Height="120" IsReadOnly="True"

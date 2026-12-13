@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Net.NetworkInformation;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
@@ -27,8 +29,6 @@ public partial class MainWindow : Window
         _monitorTimer.Tick += async (_, _) => await UpdateTelemetryAsync();
         _monitorTimer.Start();
     }
-
-    private void ScanRunningApps_Click(object sender, RoutedEventArgs e) => ScanRunningApps();
 
     private void RefreshScan_Click(object sender, RoutedEventArgs e) => ScanRunningApps();
 
